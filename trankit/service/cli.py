@@ -4,8 +4,9 @@
 
 Input  : a .txt file, a directory of .txt files, or a .tsv/.csv with doc_id,text.
 Output : one CoNLL-U file per document in --out, plus manifest.tsv.
-Sentence splitting: --split syntok (default; ALSI segmenter), spacy (bundled
-ALSI model), lines (one sentence per nonblank line), or none (Trankit's own splitter).
+Sentence splitting: --split none (default; Trankit's own splitter), syntok
+(legacy ALSI segmenter), spacy (bundled ALSI model), or lines (one sentence
+per nonblank line).
 """
 import argparse, csv, os, sys
 from pathlib import Path
@@ -56,7 +57,7 @@ def main():
     )
     ap.add_argument("input", type=Path)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--split", choices=["lines", "syntok", "spacy", "none"], default="syntok")
+    ap.add_argument("--split", choices=["lines", "syntok", "spacy", "none"], default="none")
     ap.add_argument("--device", choices=["cpu", "mps", "cuda"], default=None)
     ap.add_argument("--model-dir", default=DEFAULT_MODEL_DIR,
                     help="Trankit cache dir holding <embedding>/<category>/ (env TRANKIT_MODEL_DIR; default $TRANKIT_HOME/model)")

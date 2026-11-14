@@ -119,9 +119,14 @@ def syntok_sentences(text):
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     text = _NONSPLIT_END_RE.sub(r"\1\n\n", text)
     sentences = []
-    for paragraph in segmenter.process(text):
-        for sentence in paragraph:
-            sentence_text = "".join(map(str, sentence)).strip()
+    tokenizer = segmenter.Tokenizer()
+    for paragraph in segmenter.preprocess(text):
+        for sentence in segmenter.segment(tokenizer.tokenize(paragraph)):
+            # syntok expands contractions (e.g. "won't" -> "wonot"). Its
+            # token offsets still index the paragraph, so recover the input.
+            sentence_text = paragraph[
+                sentence[0].offset:sentence[-1].offset + len(sentence[-1].value)
+            ].strip()
             if sentence_text:
                 sentences.append(sentence_text)
     return sentences

@@ -50,7 +50,6 @@ spacy_legacy==3.0.12
 spacy_loggers==1.0.5
 srsly==2.5.4
 sympy==1.14.0
-syntok==1.4.4
 thinc==8.3.13
 tokenizers==0.19.1
 torch==2.0.1

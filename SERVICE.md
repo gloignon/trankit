@@ -4,11 +4,14 @@ Build once: `scripts/build_runtime.sh /opt/homebrew/bin/python3.10` (creates `ru
 Models live outside the repo: set `TRANKIT_MODEL_DIR` (or pass `--model-dir`). Layout: `<model_dir>/<embedding>/<category>/`.
 
 ```sh
-bin/trankit-run INPUT --out OUT [--split syntok|lines|spacy|none] [--device cpu|mps|cuda]
+bin/trankit-run INPUT --out OUT [--split none|syntok|lines|spacy] [--device cpu|mps|cuda]
                 [--model-dir DIR] [--category customized-mwt] [--embedding xlm-roberta-base]
                 [--remote HOST [--remote-dir DIR] [--remote-sync]]
 printf '%s\n' '{"op":"info"}' '{"id":1,"text":"Les enfants jouent."}' | bin/trankit-run-api --device mps
 ```
+Sentence splitting defaults to `none`, which uses the model's own sentence boundaries.
+Use `--split syntok` only when running a legacy model that needs external splitting;
+install `syntok` separately for that option. The retrained French model does not require it.
 `--embedding` accepts `xlm-roberta-base/large` or any HF id / local dir with a SentencePiece tokenizer
 (e.g. `almanach/camembert-base`, read from the standard HF cache). A saved Trankit model is tied to the
 encoder it was trained on.

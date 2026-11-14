@@ -2,7 +2,7 @@
 # Derived from the ALSI trankit_fr runtime.
 """JSON Lines API: one JSON request per stdin line, one JSON response per stdout line.
 
-Requests: {"id":..., "text":..., "doc_id":"doc", "split":"syntok|spacy|lines|none"}
+Requests: {"id":..., "text":..., "doc_id":"doc", "split":"none|syntok|spacy|lines"}
           {"id":..., "op":"info"}   -> runtime/model/device description
 Responses: {"id":..., "annotations":[...]} | {"id":..., "info":{...}} | {"id":..., "error":{...}}
 """
@@ -24,7 +24,7 @@ DEFAULT_MODEL_DIR = os.environ.get("TRANKIT_MODEL_DIR") or str(
 SPLITS = {"lines", "syntok", "spacy", "none"}
 
 
-def annotate(text, doc_id="doc", split="syntok", device=None, model_dir=None,
+def annotate(text, doc_id="doc", split="none", device=None, model_dir=None,
              category="customized-mwt", embedding="xlm-roberta-base"):
     """Return token-level UD annotations (list of dicts) for one text."""
     if not isinstance(text, str):
@@ -78,7 +78,7 @@ def serve(device=None, model_dir=None, category="customized-mwt", embedding="xlm
                 response = {"id": request_id, "info": info(**cfg)}
             else:
                 annotations = annotate(request.get("text"), doc_id=request.get("doc_id", "doc"),
-                                       split=request.get("split", "syntok"), **cfg)
+                                       split=request.get("split", "none"), **cfg)
                 response = {"id": request_id, "annotations": annotations}
         except Exception as exc:
             response = {"id": request_id, "error": {"type": type(exc).__name__, "message": str(exc)}}
