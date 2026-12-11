@@ -1,0 +1,17 @@
+{
+  "alsi-fr": {
+    "description": "ALSI French: CamemBERT-base encoder, ALSI tagging scheme (AUX only for real auxiliaries), real sentence splitting",
+    "version": "2",
+    "url": "https://github.com/gloignon/ALSI/releases/download/models-v1/trankit_fr_v2_camembert.zip",
+    "sha256": "f1c34ec2c1b990ba6e7296aae67568d93dc792469ae8b71c901f77b8a754bbeb",
+    "embedding": "almanach/camembert-base",
+    "category": "customized-mwt",
+    "encoder_files": [
+      "config.json",
+      "sentencepiece.bpe.model",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "model.safetensors"
+    ]
+  }
+}

@@ -61,6 +61,9 @@ def main():
     ap.add_argument("--device", choices=["cpu", "mps", "cuda"], default=None)
     ap.add_argument("--model-dir", default=DEFAULT_MODEL_DIR,
                     help="Trankit cache dir holding <embedding>/<category>/ (env TRANKIT_MODEL_DIR; default $TRANKIT_HOME/model)")
+    ap.add_argument("--model", default=os.environ.get("TRANKIT_MODEL"),
+                    help="released model name (e.g. alsi-fr): downloaded once from the ALSI GitHub release and used with its own "
+                         "encoder and category; overrides --model-dir/--embedding/--category (env TRANKIT_MODEL)")
     ap.add_argument("--category", default="customized-mwt", help="saved pipeline category (default customized-mwt)")
     ap.add_argument("--embedding", default="xlm-roberta-base",
                     help="encoder: xlm-roberta-base/large, or a HF id / local dir with a SentencePiece tokenizer")
@@ -70,6 +73,9 @@ def main():
                     help="fail instead of warning when a sentence exceeds --max-sent-tokens")
     ap.add_argument("--overwrite", action="store_true", help="reparse docs whose .conllu already exists")
     a = ap.parse_args()
+    if a.model:
+        from . import models
+        a.model_dir, a.embedding, a.category = models.resolve(a.model)
 
     a.out.mkdir(parents=True, exist_ok=True)
     manifest = a.out / "manifest.tsv"

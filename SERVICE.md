@@ -20,6 +20,13 @@ Remote: `--remote HOST` (or `TRANKIT_REMOTE`) needs key-based ssh + rsync. Code 
 `runtime/` and `model/` only first time or with `--remote-sync`. Default remote dir `~/trankit_run`; device defaults to mps.
 The API runs remotely with `ssh HOST ~/trankit_run/bin/trankit-run-api`. Clients: `/Volumes/Data/pipelines/clients/trankit_client.{py,R}`.
 
+## Released models
+`--model alsi-fr` (CLI, API, `TRANKIT_MODEL`) downloads the released ALSI French model (CamemBERT) once from the ALSI GitHub
+release into `~/.cache/trankit-alsi` (`TRANKIT_MODEL_HOME`), verifies its sha256 (`trankit/service/model_registry.json`), unpacks it,
+fetches the encoder from Hugging Face if missing, and sets model dir, embedding and category. `python -m trankit.service.models list|fetch NAME`.
+ALSI's R `parse_text(backend = "trankit")` installs this fork (not the PyPI trankit) and uses this backend.
+Release workflow: `scripts/package_model.py MODEL_DIR --license /path/to/ALSI/LICENSE.md` (zip + registry checksum), then upload with the printed `gh release upload` command.
+
 ## Training a model
 ```sh
 python3 scripts/prepare_tokenizer_data.py TRAIN.conllu TRAIN.txt      # multi-sentence paragraphs (REQUIRED for sentence splitting)

@@ -94,7 +94,12 @@ def main(argv=None):
     parser.add_argument("--model-dir", default=DEFAULT_MODEL_DIR)
     parser.add_argument("--category", default="customized-mwt")
     parser.add_argument("--embedding", default="xlm-roberta-base")
+    parser.add_argument("--model", default=os.environ.get("TRANKIT_MODEL"),
+                        help="released model name (e.g. alsi-fr); overrides --model-dir/--embedding/--category")
     a = parser.parse_args(argv)
+    if a.model:
+        from . import models
+        a.model_dir, a.embedding, a.category = models.resolve(a.model)
     serve(device=a.device, model_dir=a.model_dir, category=a.category, embedding=a.embedding)
 
 
